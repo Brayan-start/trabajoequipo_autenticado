@@ -1,0 +1,38 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div class="row">
+    <div class="col-md-12">
+        <h2 class="mb-4">Panel de Control (Dashboard)</h2>
+        <div class="row">
+            <div class="col-md-4 mb-4">
+                <div class="card text-white bg-primary shadow">
+                    <div class="card-body">
+                        <h5 class="card-title">Miembros</h5>
+                        <p class="card-text">Gestiona los colaboradores de tu equipo.</p>
+                        <a href="{{ url_for('bp_miembro.index') }}" class="btn btn-light btn-sm">Ver Miembros</a>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-4 mb-4">
+                <div class="card text-white bg-success shadow">
+                    <div class="card-body">
+                        <h5 class="card-title">Tareas</h5>
+                        <p class="card-text">Controla el progreso de las actividades.</p>
+                        <a href="{{ url_for('bp_tarea.index') }}" class="btn btn-light btn-sm">Ver Tareas</a>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-4 mb-4">
+                <div class="card text-white bg-info shadow">
+                    <div class="card-body">
+                        <h5 class="card-title">Perfil</h5>
+                        <p class="card-text">Usuario: {{ current_user.username }}</p>
+                        <p class="card-text">Rol: {{ current_user.role }}</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

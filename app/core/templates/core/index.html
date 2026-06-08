@@ -1,0 +1,22 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div class="p-5 mb-4 bg-light rounded-3 border">
+    <div class="container-fluid py-5 text-center">
+        <h1 class="display-5 fw-bold">Sistema de Gestión de Equipo</h1>
+        <p class="col-md-12 fs-4">Bienvenido a la aplicación de control de miembros y tareas del equipo con autenticación segura.</p>
+        <hr class="my-4">
+        {% if current_user.is_authenticated %}
+        <div class="d-grid gap-2 d-sm-flex justify-content-sm-center">
+            <a href="{{ url_for('bp_core.dashboard') }}" class="btn btn-success btn-lg px-4 gap-3">Ir al Panel de Control</a>
+        </div>
+        {% else %}
+        <p class="mb-4">Por favor, inicia sesión para acceder a las herramientas de gestión.</p>
+        <div class="d-grid gap-2 d-sm-flex justify-content-sm-center">
+            <a href="{{ url_for('auth.login') }}" class="btn btn-primary btn-lg px-4 gap-3">Iniciar Sesión</a>
+            <a href="{{ url_for('auth.register') }}" class="btn btn-outline-secondary btn-lg px-4">Registrarse</a>
+        </div>
+        {% endif %}
+    </div>
+</div>
+{% endblock %}

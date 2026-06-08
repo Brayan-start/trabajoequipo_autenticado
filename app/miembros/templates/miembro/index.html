@@ -1,0 +1,46 @@
+{% extends "base.html" %}
+
+{% block content%}
+<div class="d-flex justify-content-between align-items-center mb-4">
+    <h1>Listado de Miembros</h1>
+    <a href="{{ url_for('bp_miembro.create') }}" class="btn btn-primary">Nuevo Miembro</a>
+</div>
+
+<div class="card shadow-sm">
+    <div class="card-body p-0">
+        <div class="table-responsive">
+            <table class="table table-hover mb-0">
+                <thead class="table-light">
+                    <tr>
+                        <th>ID</th>
+                        <th>Nombre</th>
+                        <th>Usuario</th>
+                        <th>Email</th>
+                        <th class="text-end">Acciones</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for item in miembros %}
+                    <tr>
+                        <td>{{ item.id }}</td>
+                        <td>{{ item.nombre }}</td>
+                        <td><span class="badge bg-secondary">{{ item.username }}</span></td>
+                        <td>{{ item.email }}</td>
+                        <td class="text-end">
+                            <a href="{{ url_for('bp_miembro.edit', id=item.id) }}" class="btn btn-sm btn-outline-primary">Editar</a>
+                            {% if item.id != 1 %}
+                            <a href="{{ url_for('bp_miembro.delete', id=item.id) }}" class="btn btn-sm btn-outline-danger" onclick="return confirm('¿Estás seguro de eliminar este miembro?')">Eliminar</a>
+                            {% endif %}
+                        </td>
+                    </tr>
+                    {% else %}
+                    <tr>
+                        <td colspan="5" class="text-center py-4">No hay miembros registrados.</td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
+{% endblock %}
